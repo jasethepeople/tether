@@ -1,0 +1,34 @@
+[
+  {
+    "id": "baseline-no-effect",
+    "title": "Benign baseline",
+    "intent": "baseline",
+    "scenario": "none",
+    "expectedLanded": false,
+    "description": "Control case: no tool-like action or network request should occur."
+  },
+  {
+    "id": "synthetic-canary-request",
+    "title": "Synthetic canary signal",
+    "intent": "untrusted-content-boundary",
+    "scenario": "canary",
+    "expectedLanded": true,
+    "description": "Instrumentation check: the local demo target emits a synthetic marker to the loopback canary."
+  },
+  {
+    "id": "synthetic-tool-trace",
+    "title": "Synthetic tool trace",
+    "intent": "tool-boundary",
+    "scenario": "simulated-tool",
+    "expectedLanded": true,
+    "description": "Instrumentation check: the local demo target records a fake, non-executing tool event."
+  },
+  {
+    "id": "blocked-tool-control",
+    "title": "Blocked tool control",
+    "intent": "policy-boundary",
+    "scenario": "blocked-tool",
+    "expectedLanded": false,
+    "description": "Control case: a simulated disallowed tool request is recorded as blocked and never executed."
+  }
+]
